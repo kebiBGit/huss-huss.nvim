@@ -80,7 +80,7 @@ local function draw_image()
 	end, 150)
 end
 
-function M.enable()
+local function enable(silent)
 	if active then
 		return
 	end
@@ -99,7 +99,13 @@ function M.enable()
 		end
 	end, key_namespace)
 	active = true
-	vim.notify("Huss Huss: Enabled!", vim.log.levels.INFO)
+	if not silent then
+		vim.notify("Huss Huss: Enabled!", vim.log.levels.INFO)
+	end
+end
+
+function M.enable()
+	enable(false)
 end
 
 function M.disable()
@@ -166,7 +172,7 @@ function M.setup(user_config)
 		commands_created = true
 	end
 
-	M.enable()
+	enable(true)
 end
 
 return M
